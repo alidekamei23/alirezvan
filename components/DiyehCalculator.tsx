@@ -725,7 +725,7 @@ function Figure({
       }
     >
       <dt className="font-bold text-ink">{label}</dt>
-      <dd className={emphasis ? "text-2xl font-bold tabular-nums text-primary" : "text-xl font-bold tabular-nums text-ink"}>
+      <dd className={emphasis ? "text-2xl font-bold tabular-nums text-primary-ink" : "text-xl font-bold tabular-nums text-ink"}>
         {value}
       </dd>
       {detail && <dd className="text-sm text-muted">{detail}</dd>}
@@ -798,7 +798,7 @@ function DiyehResultView({
       "جمع",
       "—",
       "—",
-      <strong key="amount" className="whitespace-nowrap tabular-nums text-primary">
+      <strong key="amount" className="whitespace-nowrap tabular-nums text-primary-ink">
         {ok ? formatRial(ok.payerTotal) : "—"}
       </strong>,
       <strong key="fund" className="whitespace-nowrap tabular-nums">
@@ -883,9 +883,8 @@ function DiyehResultView({
         </div>
       }
       notes={ok ? ok.notes.map((note) => toPersianDigits(note)) : []}
-    >
-      <div className="flex flex-wrap gap-3">
-        {ok && (
+      actions={
+        ok && (
           <CalculatorResultActions
             text={buildSummary(ok, settings)} label="کپی خلاصه"
             result={{
@@ -897,11 +896,12 @@ function DiyehResultView({
               ],
             }}
           />
-        )}
-        <Button variant="ghost" icon={<RotateCcw />} onClick={onClear}>
-          پاک کردن همه
-        </Button>
-      </div>
+        )
+      }
+    >
+      <Button variant="ghost" icon={<RotateCcw />} onClick={onClear}>
+        پاک کردن همه
+      </Button>
     </ResultCard>
   );
 }

@@ -5,13 +5,13 @@
 // timestamp keep simple bots out. After sending, the tracking code is shown large with a
 // copy button and saved in this browser for «سؤال‌های من».
 // Usage: <AskForm token={signedToken} />
-import { useActionState, useEffect, useId, useState } from "react";
-import { Check, Copy, Send, ShieldAlert } from "lucide-react";
+import { useActionState, useEffect, useId, useRef, useState } from "react";
+import { Check, Copy, PenLine, Send, ShieldAlert, ShieldCheck } from "lucide-react";
 import { askQuestionAction, type AskState } from "@/app/(site)/porsesh/actions";
 import { Alert } from "@/components/Alert";
 import { Button } from "@/components/Button";
 import { Checkbox } from "@/components/Checkbox";
-import { FieldError, FieldHint, FieldLabel, controlClasses } from "@/components/Field";
+import { FieldError, FieldLabel, controlClasses } from "@/components/Field";
 import { LinkButton } from "@/components/LinkButton";
 import { Select } from "@/components/Select";
 import { TextField } from "@/components/TextField";
@@ -36,20 +36,25 @@ export function AskForm({ token }: { token: string }) {
   // Server results for the same form stay until the next send.
   const [values, setValues] = useState<Values>(EMPTY);
   const [accepted, setAccepted] = useState(false);
-  const [clientErrors, setClientErrors] = useState<Record<string, string> | null>(null);
+  const [attempted, setAttempted] = useState(false);
   const [shownState, setShownState] = useState<AskState>(null);
+  const consentErrorId = useId();
+  const serverErrorRef = useRef<HTMLDivElement>(null);
 
-  // A new server answer replaces what was typed by what the server saw, and clears the
-  // local check.
+  useEffect(() => {
+    if (state && !state.ok) serverErrorRef.current?.focus();
+  }, [state]);
+
   if (state !== shownState) {
     setShownState(state);
     if (state && !state.ok) {
       setValues(state.values);
-      setClientErrors(null);
+      setAttempted(Object.keys(state.fieldErrors).length > 0);
     }
   }
 
-  const errors = clientErrors ?? (state && !state.ok ? state.fieldErrors : {});
+  const validation = attempted ? askSchema.safeParse({ ...values, accepted }) : null;
+  const errors = validation && !validation.success ? fieldErrors(validation.error) : {};
   const set = (key: keyof Values, value: string) => setValues((current) => ({ ...current, [key]: value }));
 
   if (state?.ok) return <Sent code={state.trackingCode} />;
@@ -62,19 +67,23 @@ export function AskForm({ token }: { token: string }) {
         const parsed = askSchema.safeParse({ ...values, accepted });
         if (!parsed.success) {
           event.preventDefault();
-          setClientErrors(fieldErrors(parsed.error));
+          setAttempted(true);
+          const invalid = fieldErrors(parsed.error);
+          const firstInvalid = Array.from(event.currentTarget.elements).find(
+            (control) => control instanceof HTMLElement && invalid[control.getAttribute("name") ?? ""],
+          );
+          if (firstInvalid instanceof HTMLElement) firstInvalid.focus();
         }
       }}
       className="flex flex-col gap-6"
     >
-      <Alert tone="warning" title="اطلاعات شخصی ننویسید">
-        {askCopy.privacyWarning}
-      </Alert>
+      <div className="flex items-center gap-3 border-b border-line pb-4">
+        <span className="grid size-11 place-items-center rounded-md bg-primary-soft text-primary-ink"><PenLine aria-hidden="true" className="size-5" /></span>
+        <h2 className="text-xl font-bold">جزئیات سؤال</h2>
+      </div>
 
       {state && !state.ok && state.message && (
-        <Alert tone="danger" live>
-          {state.message}
-        </Alert>
+        <div ref={serverErrorRef} tabIndex={-1}><Alert tone="danger" live>{state.message}</Alert></div>
       )}
 
       <input type="hidden" name="token" value={token} />
@@ -86,7 +95,31 @@ export function AskForm({ token }: { token: string }) {
         </label>
       </div>
 
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid gap-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.8fr)]">
+        <Select
+          label="موضوع سؤال"
+          name="category"
+          placeholder="انتخاب موضوع"
+          options={CATEGORY_OPTIONS}
+          value={values.category}
+          onChange={(event) => set("category", event.target.value)}
+          error={errors.category}
+        />
+        <TextField
+          label={askCopy.titleLabel}
+          name="title"
+          placeholder={askCopy.titleHint}
+          maxLength={QUESTION_LIMITS.titleMax}
+          autoComplete="off"
+          value={values.title}
+          onChange={(event) => set("title", event.target.value)}
+          error={errors.title}
+        />
+      </div>
+
+      <BodyField value={values.body} onChange={(value) => set("body", value)} error={errors.body} />
+
+      <div className="border-t border-line pt-5">
         <TextField
           label={askCopy.displayNameLabel}
           name="displayName"
@@ -99,42 +132,23 @@ export function AskForm({ token }: { token: string }) {
           onChange={(event) => set("displayName", event.target.value)}
           error={errors.displayName}
         />
-        <Select
-          label="دسته‌بندی"
-          name="category"
-          options={CATEGORY_OPTIONS}
-          value={values.category}
-          onChange={(event) => set("category", event.target.value)}
-          error={errors.category}
-        />
       </div>
-
-      <TextField
-        label={askCopy.titleLabel}
-        name="title"
-        hint={askCopy.titleHint}
-        maxLength={QUESTION_LIMITS.titleMax}
-        autoComplete="off"
-        value={values.title}
-        onChange={(event) => set("title", event.target.value)}
-        error={errors.title}
-      />
-
-      <BodyField value={values.body} onChange={(value) => set("body", value)} error={errors.body} />
-
       <div className="flex flex-col gap-1.5">
         <Checkbox
           name="accepted"
+          required
           label={askCopy.consent}
+          description={askCopy.consentDetail}
           checked={accepted}
           onCheckedChange={setAccepted}
           aria-invalid={errors.accepted ? true : undefined}
+          aria-describedby={errors.accepted ? consentErrorId : undefined}
         />
-        {errors.accepted && <FieldError>{errors.accepted}</FieldError>}
+        {errors.accepted && <FieldError id={consentErrorId}>{errors.accepted}</FieldError>}
       </div>
 
       <div>
-        <Button type="submit" size="lg" icon={<Send />} loading={pending}>
+        <Button type="submit" size="lg" className="max-sm:w-full" icon={<Send />} loading={pending}>
           {askCopy.submit}
         </Button>
       </div>
@@ -153,32 +167,36 @@ function BodyField({
 }) {
   const id = useId();
   const max = QUESTION_LIMITS.bodyMax;
-  const length = value.trim().length;
-  const short = length > 0 && length < QUESTION_LIMITS.bodyMin;
   return (
     <div className="flex flex-col gap-1.5">
-      <FieldLabel htmlFor={id}>{askCopy.bodyLabel}</FieldLabel>
-      <FieldHint id={`${id}-hint`}>{askCopy.bodyHint}</FieldHint>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+        <FieldLabel htmlFor={id}>{askCopy.bodyLabel}</FieldLabel>
+        <span id={`${id}-min`} className="text-sm text-muted">حداقل {toPersianDigits(QUESTION_LIMITS.bodyMin)} نویسه</span>
+      </div>
+      <div id={`${id}-hint`} className="mb-1 flex items-start gap-2 rounded-sm bg-primary-soft px-3 py-2 text-sm text-primary-active">
+        <ShieldCheck aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
+        <span>{askCopy.privacyWarning}</span>
+      </div>
       <textarea
         id={id}
         name="body"
-        rows={9}
+        required
+        rows={5}
+        placeholder={askCopy.bodyHint}
         maxLength={max}
         value={value}
         onChange={(event) => onChange(event.target.value)}
         aria-invalid={error ? true : undefined}
-        aria-describedby={`${id}-hint ${id}-counter`}
+        aria-describedby={`${id}-min ${id}-hint ${id}-counter${error ? ` ${id}-error` : ""}`}
         className={controlClasses(error, "resize-y py-2.5 leading-loose")}
       />
       <p
         id={`${id}-counter`}
-        aria-live="polite"
-        className={short ? "text-sm text-warning-ink" : "text-sm text-muted"}
+        className="text-end text-sm text-muted"
       >
         {toPersianDigits(value.length)} از {toPersianDigits(max)} نویسه
-        {short && ` (دست‌کم ${toPersianDigits(QUESTION_LIMITS.bodyMin)} نویسه)`}
       </p>
-      {error && <FieldError>{error}</FieldError>}
+      {error && <FieldError id={`${id}-error`}>{error}</FieldError>}
     </div>
   );
 }
@@ -188,9 +206,11 @@ function Sent({ code }: { code: string }) {
   const toast = useToast();
   const [copied, setCopied] = useState(false);
   const shown = formatTrackingCode(code);
+  const receipt = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     saveCode(code);
+    receipt.current?.focus();
   }, [code]);
 
   const copy = async () => {
@@ -204,7 +224,7 @@ function Sent({ code }: { code: string }) {
   };
 
   return (
-    <div role="status" className="flex flex-col gap-6">
+    <div ref={receipt} tabIndex={-1} role="status" className="flex flex-col gap-6">
       <Alert tone="success" title={askCopy.successText} />
       <div className="rounded-md border-2 border-primary bg-surface p-6 text-center">
         <p className="text-sm font-semibold text-muted">{askCopy.codeLabel}</p>

@@ -52,7 +52,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             key={item.id}
             className="pointer-events-auto flex w-full max-w-form items-center gap-3 rounded-sm border border-line bg-surface py-1 ps-4 pe-1 text-sm text-ink shadow-md"
           >
-            <CircleCheck aria-hidden="true" className="size-5 shrink-0 text-primary" />
+            <CircleCheck aria-hidden="true" className="size-5 shrink-0 text-primary-ink" />
             <p className="min-w-0 flex-1 py-2">{item.message}</p>
             <button
               type="button"

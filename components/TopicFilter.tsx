@@ -30,7 +30,7 @@ export function TopicFilter({ active }: { active: PracticeAreaSlug | null }) {
                 "flex min-h-11 items-center whitespace-nowrap rounded-full border px-4 text-sm font-semibold transition-colors",
                 item.isActive
                   ? "border-primary bg-primary text-on-primary"
-                  : "border-line-strong bg-surface text-ink hover:border-primary hover:text-primary active:bg-primary-soft",
+                  : "border-line-strong bg-surface text-ink hover:border-primary hover:text-primary-ink active:bg-primary-soft",
               )}
             >
               {item.label}

@@ -137,4 +137,4 @@ BreadcrumbList، ورود به sitemap و RSS، لیست `/blog` و تاپیک،
 | برچسب‌های حقوقی | `content/legal.ts` | Footer، مقاله، ماشین‌حساب‌ها |
 | مقاله‌ها | `content/blog/*.md` | وبلاگ، هاب‌ها، Home، sitemap، RSS |
 | تصویر OG پیش‌فرض | `public/images/og.png` (ارجاع در `lib/seo.ts:36`، `lib/blog.ts:49`) | همه صفحه‌های بدون تصویر اختصاصی |
-| رنگ برند | `app/globals.css` (توکن iris-700) | `themeColor` (`app/layout.tsx:49`، دستی کپی شده) |
+| رنگ برند | `app/globals.css` (توکن indigo-600) | `themeColor` (`app/layout.tsx:49`، دستی کپی شده) |

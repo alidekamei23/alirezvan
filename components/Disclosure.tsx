@@ -12,11 +12,11 @@ export function DisclosureGroup({ children }: { children: ReactNode }) {
 export function Disclosure({ title, children }: { title: string; children: ReactNode }) {
   return (
     <details className="group">
-      <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 font-semibold text-ink transition-colors hover:text-primary [&::-webkit-details-marker]:hidden">
+      <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 font-semibold text-ink transition-colors hover:text-primary-ink [&::-webkit-details-marker]:hidden">
         {title}
         <ChevronDown
           aria-hidden="true"
-          className="size-5 shrink-0 text-primary transition-transform duration-(--duration-base) group-open:rotate-180"
+          className="size-5 shrink-0 text-primary-ink transition-transform duration-(--duration-base) group-open:rotate-180"
         />
       </summary>
       <div className="pb-6">{children}</div>

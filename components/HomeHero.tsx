@@ -1,6 +1,6 @@
 // HomeHero — the top of Home: the lawyer's photo, name and grade, the lead and the
 // consultation request. Used once, on Home.
-// Phones (below `md`) get a dark iris band: round photo beside the name, the lead and
+// Phones (below `md`) get a dark indigo band: round photo beside the name, the lead and
 // one light button underneath; call and WhatsApp stay in the sticky contact bar. Every
 // phone-only style is a `max-md:` addition. The desktop palette lives in HomeHero.css.
 // Usage: <HomeHero />
@@ -11,6 +11,7 @@ import { BaleButton } from "@/components/BaleButton";
 import { CallButton } from "@/components/CallButton";
 import { Container } from "@/components/Container";
 import { LinkButton } from "@/components/LinkButton";
+import { NavigationHint } from "@/components/NavigationHint";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { lawyer } from "@/content/lawyer";
 import { requestNav } from "@/content/navigation";
@@ -49,7 +50,7 @@ export function HomeHero() {
               {lawyer.name}
             </span>
             {/* Not drawn between the two lines; keeps the heading's text «name grade», not «namegrade». */}{" "}
-            <span className="mt-1 block text-xl font-medium text-primary max-md:text-base max-md:text-on-inverse-muted">
+            <span className="mt-1 block text-xl font-medium text-primary-ink max-md:text-base max-md:text-on-inverse-muted">
               {lawyer.grade}
             </span>
           </h1>
@@ -67,10 +68,12 @@ export function HomeHero() {
             {requestNav.label}
             {/* Points left: "forward" in RTL. */}
             <ArrowLeft aria-hidden="true" className="size-5" />
+              <NavigationHint />
           </LinkButton>
           <div className="home-hero-actions mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap max-md:hidden">
             <LinkButton href={requestNav.href} size="lg" className="home-hero-request">
               {requestNav.label}
+              <NavigationHint />
             </LinkButton>
             <CallButton size="lg" className="home-hero-call" />
           </div>

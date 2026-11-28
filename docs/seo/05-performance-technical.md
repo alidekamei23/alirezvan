@@ -92,7 +92,7 @@ const vazirmatnLatin = localFont({
 | `app/apple-icon.png` | 180×180 | قرارداد فایلی |
 | `manifest.webmanifest` / `app/manifest.ts` | ❌ وجود ندارد | |
 
-**theme-color**: `#5752b4` در `app/layout.tsx:49`.
+**theme-color**: `#6276a3` در `app/layout.tsx:49`.
 
 ## ۷. Verification کنسول‌ها
 

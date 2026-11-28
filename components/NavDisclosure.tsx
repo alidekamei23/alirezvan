@@ -9,6 +9,7 @@
 import { useEffect, useId, useRef, useState, type FocusEvent } from "react";
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
+import { NavigationHint } from "@/components/NavigationHint";
 import type { NavItem } from "@/content/navigation";
 
 export function NavDisclosure({ label, items }: { label: string; items: NavItem[] }) {
@@ -48,7 +49,7 @@ export function NavDisclosure({ label, items }: { label: string; items: NavItem[
         aria-expanded={open}
         aria-controls={listId}
         onClick={() => setOpen((value) => !value)}
-        className="group flex min-h-11 items-center gap-1 rounded-sm px-2 text-sm font-semibold whitespace-nowrap text-ink transition-colors hover:bg-primary-soft hover:text-primary aria-expanded:bg-primary-soft aria-expanded:text-primary"
+        className="group flex min-h-11 items-center gap-1 rounded-sm px-2 text-sm font-semibold whitespace-nowrap text-ink transition-colors hover:bg-primary-soft hover:text-primary-ink aria-expanded:bg-primary-soft aria-expanded:text-primary-ink"
       >
         {label}
         <ChevronDown
@@ -65,10 +66,14 @@ export function NavDisclosure({ label, items }: { label: string; items: NavItem[
           <li key={item.href}>
             <Link
               href={item.href}
-              onClick={() => setOpen(false)}
-              className="flex min-h-11 items-center px-4 text-sm font-semibold whitespace-nowrap text-ink transition-colors -outline-offset-2 hover:bg-primary-soft hover:text-primary"
+              onNavigate={() => {
+                setOpen(false);
+                button.current?.focus();
+              }}
+              className="flex min-h-11 items-center px-4 text-sm font-semibold whitespace-nowrap text-ink transition-colors -outline-offset-2 hover:bg-primary-soft hover:text-primary-ink"
             >
               {item.label}
+              <NavigationHint />
             </Link>
           </li>
         ))}

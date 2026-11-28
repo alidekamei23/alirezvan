@@ -8,6 +8,7 @@ import { HeaderRequestLink } from "@/components/HeaderRequestLink";
 import { Ltr } from "@/components/Ltr";
 import { MobileMenu } from "@/components/MobileMenu";
 import { NavDisclosure } from "@/components/NavDisclosure";
+import { NavigationHint } from "@/components/NavigationHint";
 import { contactLinks, lawyer } from "@/content/lawyer";
 import { practiceNav, practiceNavTitle, requestNav, siteNav } from "@/content/navigation";
 import { toPersianDigits } from "@/lib/format";
@@ -26,6 +27,7 @@ export function Header() {
         <Link href="/" className="flex min-h-11 min-w-0 flex-col justify-center lg:shrink-0">
           <span className="text-lg font-bold leading-tight text-ink">{lawyer.name}</span>
           <span className="text-sm leading-tight text-muted">{lawyer.grade}</span>
+          <NavigationHint />
         </Link>
 
         {/* The four practice areas share one disclosure, so the links, the name and grade on
@@ -39,9 +41,10 @@ export function Header() {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="flex min-h-11 items-center rounded-sm px-2 text-sm font-semibold whitespace-nowrap text-ink transition-colors hover:bg-primary-soft hover:text-primary"
+                  className="flex min-h-11 items-center rounded-sm px-2 text-sm font-semibold whitespace-nowrap text-ink transition-colors hover:bg-primary-soft hover:text-primary-ink"
                 >
                   {item.label}
+                  <NavigationHint />
                 </Link>
               </li>
             ))}
@@ -51,7 +54,7 @@ export function Header() {
         <div className="flex items-center gap-1 sm:gap-2">
           <a
             href={contactLinks.call}
-            className="hidden min-h-11 items-center gap-2 rounded-sm px-3 text-sm font-semibold text-ink transition-colors hover:bg-primary-soft hover:text-primary xl:flex"
+            className="hidden min-h-11 items-center gap-2 rounded-sm px-3 text-sm font-semibold text-ink transition-colors hover:bg-primary-soft hover:text-primary-ink xl:flex"
           >
             <Phone aria-hidden="true" className="size-4" />
             <Ltr>{toPersianDigits(lawyer.phone.display)}</Ltr>
@@ -62,6 +65,7 @@ export function Header() {
           </div>
         </div>
       </Container>
+      <div id="header-nav-status" role="status" />
     </header>
   );
 }

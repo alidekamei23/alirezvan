@@ -14,8 +14,8 @@ const variants: Record<ButtonVariant, string> = {
   primary:
     "bg-primary text-on-primary hover:bg-primary-hover active:bg-primary-active",
   secondary:
-    "border border-primary bg-surface text-primary hover:bg-primary-soft active:bg-primary-soft-strong",
-  ghost: "text-primary hover:bg-primary-soft active:bg-primary-soft-strong",
+    "border border-primary bg-surface text-primary-ink hover:bg-primary-soft active:bg-primary-soft-strong",
+  ghost: "text-primary-ink hover:bg-primary-soft active:bg-primary-soft-strong",
   danger: "bg-danger text-on-primary hover:bg-danger-hover active:bg-danger-active",
   // The filled button on the dark inverse surface (Home hero on phones) only.
   inverse:

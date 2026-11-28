@@ -1,16 +1,12 @@
 // ResultCard — a calculator result: labelled amounts (one may be highlighted with
 // `emphasis`), an emphasised total, notes (e.g.
-// which index months were used) and actions. It always renders the estimate notice, so
+// which index months were used) and actions near the title. It always renders the estimate notice, so
 // a result can never be shown without it (CLAUDE.md §2.1).
 // Usage:
 // `highlight` puts free content right under the title, for a result that is a sentence
 // rather than an amount; `total` can then be left out. A row's `badges` are small status
 // pills beside its amount (e.g. «موقت»). `body` is free content after the amounts (a chart, a
 // table) for a result that does not fit label–value rows.
-// <ResultCard title="نتیجه محاسبه" rows={[{ label: "اصل طلب", value: formatToman(p) }]}
-//   total={{ label: "جمع", value: formatToman(t) }} notes={["شاخص مهر ۱۴۰۴ …"]}>
-//   <ShareActions … />
-// </ResultCard>
 import type { ReactNode } from "react";
 import { Badge, type BadgeTone } from "@/components/Badge";
 import { EstimateNotice } from "@/components/EstimateNotice";
@@ -32,6 +28,7 @@ export function ResultCard({
   highlight,
   body,
   notes = [],
+  actions,
   children,
 }: {
   title: string;
@@ -40,7 +37,7 @@ export function ResultCard({
   highlight?: ReactNode;
   body?: ReactNode;
   notes?: string[];
-  /** Actions, usually <ShareActions />. */
+  actions?: ReactNode;
   children?: ReactNode;
 }) {
   return (
@@ -49,8 +46,15 @@ export function ResultCard({
       aria-live="polite"
       className="rounded-md border border-line bg-surface shadow-sm"
     >
-      <div className="p-5 md:p-6">
+      <div className="px-5 pt-5 md:px-6 md:pt-6">
         <h2 className="text-xl font-bold text-ink">{title}</h2>
+      </div>
+      {actions && (
+        <div className="sticky top-[calc(var(--header-height)+1px)] z-10 mt-3 border-y border-line bg-surface-muted px-4 py-2 md:px-6 lg:top-0">
+          {actions}
+        </div>
+      )}
+      <div className="px-5 pb-5 md:px-6 md:pb-6">
         {highlight && (
           <div className="mt-4 border-s-4 border-primary bg-primary-soft py-3 ps-4 pe-3 text-lg font-bold text-ink">
             {highlight}
@@ -73,7 +77,7 @@ export function ResultCard({
                   className={cn(
                     "tabular-nums",
                     row.emphasis
-                      ? "text-2xl font-bold text-primary"
+                      ? "text-2xl font-bold text-primary-ink"
                       : "font-semibold text-ink",
                   )}
                 >
@@ -102,7 +106,7 @@ export function ResultCard({
                     "font-bold tabular-nums",
                     rows.some((row) => row.emphasis)
                       ? "text-xl text-ink"
-                      : "text-2xl text-primary",
+                      : "text-2xl text-primary-ink",
                   )}
                 >
                   {total.value}

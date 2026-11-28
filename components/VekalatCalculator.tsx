@@ -380,7 +380,7 @@ function Figure({
       <dd
         className={cn(
           "font-bold tabular-nums",
-          primary ? "text-2xl text-primary" : "text-lg text-ink",
+          primary ? "text-2xl text-primary-ink" : "text-lg text-ink",
         )}
       >
         {value}
@@ -508,17 +508,18 @@ function VekalatResultView({ result, form }: { result: VekalatOk; form: VekalatF
         </div>
       }
       notes={result.notes.map(faText)}
-    >
-      <CalculatorResultActions
-        text={buildSummary(result, form)}
-        result={{
-          title: "برآورد حق‌الوکاله و تمبر وکیل",
-          lines: [
-            `حق‌الوکاله طبق تعرفه · ${rangeText(result.fee)}`,
-            `جمع تمبر · ${rial(result.stamp.total)}`,
-          ],
-        }}
-      />
-    </ResultCard>
+      actions={
+        <CalculatorResultActions
+          text={buildSummary(result, form)}
+          result={{
+            title: "برآورد حق‌الوکاله و تمبر وکیل",
+            lines: [
+              `حق‌الوکاله طبق تعرفه · ${rangeText(result.fee)}`,
+              `جمع تمبر · ${rial(result.stamp.total)}`,
+            ],
+          }}
+        />
+      }
+    />
   );
 }

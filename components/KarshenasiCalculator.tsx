@@ -467,27 +467,28 @@ export function KarshenasiCalculator() {
                 ? [`هزینه‌های جدا از دستمزد به حروف: ${numberToWords(extras)} ریال`, ...notes]
                 : notes
             }
-          >
-            <CalculatorResultActions
-              result={{
-                title: "برآورد دستمزد کارشناسی",
-                lines: [
-                  faText(result.item.title),
-                  result.total === null
-                    ? `دستمزد هر کارشناس · ${faText(result.rangeText ?? "در فرایند کارشناسی تعیین می‌شود")}`
-                    : `${result.provisional ? "جمع موقت" : "جمع کل"} · ${rial(result.total)}`,
-                  ...(result.total === null && extras > 0 ? [`هزینه‌های جدا از دستمزد · ${rial(extras)}`] : []),
-                ],
-              }}
-              text={buildSummary(result, {
-                values: values ?? [],
-                missionDays: days,
-                missionLocation,
-                gpsPoints: points || undefined,
-                gpsDevice,
-              })}
-            />
-          </ResultCard>
+            actions={
+              <CalculatorResultActions
+                result={{
+                  title: "برآورد دستمزد کارشناسی",
+                  lines: [
+                    faText(result.item.title),
+                    result.total === null
+                      ? `دستمزد هر کارشناس · ${faText(result.rangeText ?? "در فرایند کارشناسی تعیین می‌شود")}`
+                      : `${result.provisional ? "جمع موقت" : "جمع کل"} · ${rial(result.total)}`,
+                    ...(result.total === null && extras > 0 ? [`هزینه‌های جدا از دستمزد · ${rial(extras)}`] : []),
+                  ],
+                }}
+                text={buildSummary(result, {
+                  values: values ?? [],
+                  missionDays: days,
+                  missionLocation,
+                  gpsPoints: points || undefined,
+                  gpsDevice,
+                })}
+              />
+            }
+          />
         )}
       </div>
     </div>

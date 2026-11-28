@@ -1,5 +1,4 @@
 import { connection } from "next/server";
-import { Suspense } from "react";
 import { BaleButton } from "@/components/BaleButton";
 import { CallButton } from "@/components/CallButton";
 import { Container } from "@/components/Container";
@@ -22,11 +21,7 @@ export const metadata = pageMetadata({
 
 const trail = [{ label: "خانه", href: "/" }, { label: requestCopy.heading }];
 
-export default function RequestPage({ searchParams }: PageProps<"/request">) {
-  return <Suspense><RequestContent searchParams={searchParams} /></Suspense>;
-}
-
-async function RequestContent({ searchParams }: Pick<PageProps<"/request">, "searchParams">) {
+export default async function RequestPage({ searchParams }: PageProps<"/request">) {
   await connection();
   const { result } = await searchParams;
   const enabled = Boolean(getCodeSender());

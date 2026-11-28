@@ -1,27 +1,40 @@
-// Steps — an ordered sequence (a legal route, a process). Numbered because the order is
-// real; don't use it for unordered lists of features.
+// Steps — an ordered sequence (a legal route, a process), with numbers or a compact timeline.
 // Usage: <Steps items={[{ title: "…", text: "…" }]} />
+import { cn } from "@/lib/cn";
 import { toPersianDigits } from "@/lib/format";
 
 export type StepItem = { title: string; text: string };
 
-export function Steps({ items }: { items: StepItem[] }) {
+export function Steps({
+  items,
+  variant = "numbered",
+}: {
+  items: StepItem[];
+  variant?: "numbered" | "timeline";
+}) {
+  const timeline = variant === "timeline";
   return (
-    <ol className="max-w-reading">
+    <ol role={timeline ? "list" : undefined} className="max-w-reading">
       {items.map((item, index) => (
         <li key={item.title} className="group flex gap-4">
-          <div className="flex flex-col items-center">
+          <div aria-hidden="true" className={cn("flex flex-col items-center", timeline && "w-6 shrink-0 pt-2")}>
             <span
-              aria-hidden="true"
-              className="flex size-10 shrink-0 items-center justify-center rounded-full border border-primary bg-surface text-lg font-bold text-primary"
+              className={cn(
+                "shrink-0 rounded-full",
+                timeline
+                  ? "size-3 bg-primary"
+                  : "flex size-10 items-center justify-center border border-primary bg-surface text-lg font-bold text-primary-ink",
+              )}
             >
-              {toPersianDigits(index + 1)}
+              {!timeline && toPersianDigits(index + 1)}
             </span>
-            <span className="w-px flex-1 bg-primary-line group-last:hidden" />
+            <span className={cn("w-px flex-1 bg-primary-line group-last:hidden", timeline && "-mb-2")} />
           </div>
-          <div className="pb-8 group-last:pb-0">
-            <h3 className="pt-1 text-lg font-bold text-ink">{item.title}</h3>
-            <p className="mt-1 text-ink">{item.text}</p>
+          <div className={cn("min-w-0 group-last:pb-0", timeline ? "pb-4" : "pb-8")}>
+            <h3 className={cn("font-bold text-ink", timeline ? "text-base leading-snug" : "pt-1 text-lg")}>
+              {item.title}
+            </h3>
+            <p className={cn("text-ink", timeline ? "mt-0.5 leading-relaxed" : "mt-1")}>{item.text}</p>
           </div>
         </li>
       ))}

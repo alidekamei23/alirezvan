@@ -23,9 +23,9 @@ export function PracticeTiles({ areas }: { areas: PracticeArea[] }) {
           <li key={area.slug}>
             <Link
               href={area.href}
-              className="flex h-full min-h-16 items-center gap-3 rounded-md border border-line bg-surface px-4 py-3 font-semibold text-ink transition-colors hover:border-primary hover:text-primary active:bg-primary-soft"
+              className="flex h-full min-h-16 items-center gap-3 rounded-md border border-line bg-surface px-4 py-3 font-semibold text-ink transition-colors hover:border-primary hover:text-primary-ink active:bg-primary-soft"
             >
-              <Icon aria-hidden="true" className="size-6 shrink-0 text-primary" />
+              <Icon aria-hidden="true" className="size-6 shrink-0 text-primary-ink" />
               {area.title}
             </Link>
           </li>

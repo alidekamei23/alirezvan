@@ -251,7 +251,7 @@ item("توضیح زیر هر پاسخ", questionsCopy.disclaimer);
 item("مقدمه بخش پرسش و پاسخ در صفحه هر حوزه", questionsCopy.hubLead);
 item("مقدمه فرم پرسیدن", askCopy.lead);
 item("هشدار حریم خصوصی در فرم پرسیدن", askCopy.privacyWarning);
-item("رضایت‌نامه فرم پرسیدن", askCopy.consent);
+item("رضایت‌نامه فرم پرسیدن", [askCopy.consent, askCopy.consentDetail].join(" "));
 
 // --- Fixed pages ---
 

@@ -63,6 +63,7 @@ const semantic = [
   "line",
   "line-strong",
   "primary",
+  "primary-ink",
   "primary-hover",
   "primary-active",
   "primary-soft",
@@ -145,10 +146,10 @@ export default async function DesignSystemPage() {
       </p>
 
       <Block title="رنگ">
-        <Sub title="Iris (brand)">
+        <Sub title="Blue indigo (brand)">
           <Grid cols={4}>
             {scale.map((step) => (
-              <Swatch key={step} name={`iris-${step}`} />
+              <Swatch key={step} name={`indigo-${step}`} />
             ))}
           </Grid>
         </Sub>

@@ -4,7 +4,7 @@ export function SkipLink() {
   return (
     <a
       href="#main"
-      className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:start-4 focus-visible:top-4 focus-visible:z-toast focus-visible:rounded-sm focus-visible:bg-surface focus-visible:px-4 focus-visible:py-3 focus-visible:font-semibold focus-visible:text-primary focus-visible:shadow-md"
+      className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:start-4 focus-visible:top-4 focus-visible:z-toast focus-visible:rounded-sm focus-visible:bg-surface focus-visible:px-4 focus-visible:py-3 focus-visible:font-semibold focus-visible:text-primary-ink focus-visible:shadow-md"
     >
       رفتن به محتوای اصلی
     </a>

@@ -26,7 +26,7 @@ export function AuthorBox() {
       <div className="min-w-0 text-sm">
         <Link
           href="/about"
-          className="inline-flex min-h-11 items-center text-base font-bold text-ink underline-offset-4 hover:text-primary hover:underline"
+          className="inline-flex min-h-11 items-center text-base font-bold text-ink underline-offset-4 hover:text-primary-ink hover:underline"
         >
           {lawyer.name}
         </Link>
@@ -38,7 +38,7 @@ export function AuthorBox() {
             href={lawyer.licenseLookupUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-primary underline underline-offset-4 hover:text-primary-hover"
+            className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-primary-ink underline underline-offset-4 hover:text-primary-hover"
           >
             استعلام پروانه
             <ExternalLink aria-hidden="true" className="size-4" />

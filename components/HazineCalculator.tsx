@@ -101,15 +101,16 @@ export function HazineCalculator() {
                 `جمع کل به حروف: ${amountInWords(result.total)}`,
                 `بر پایه تعرفه سال ${TARIFF_YEAR_LABEL}`,
               ]}
-            >
-              <CalculatorResultActions
-                text={buildSummary(result)}
-                result={{
-                  title: "برآورد هزینهٔ دادرسی",
-                  lines: [`مرحلهٔ ${STAGES[result.stage].title} · ${result.total % 10 ? rial(result.total) : tomanEquivalent(result.total)}${includeEnforcement ? " با احتساب حق اجرا" : ""}`],
-                }}
-              />
-            </ResultCard>
+              actions={
+                <CalculatorResultActions
+                  text={buildSummary(result)}
+                  result={{
+                    title: "برآورد هزینهٔ دادرسی",
+                    lines: [`مرحلهٔ ${STAGES[result.stage].title} · ${result.total % 10 ? rial(result.total) : tomanEquivalent(result.total)}${includeEnforcement ? " با احتساب حق اجرا" : ""}`],
+                  }}
+                />
+              }
+            />
           ) : (
             <EmptyState
               Icon={Calculator}

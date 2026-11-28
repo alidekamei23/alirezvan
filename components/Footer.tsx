@@ -15,7 +15,7 @@ import {
 import { toPersianDigits } from "@/lib/format";
 
 const linkClass =
-  "flex min-h-11 items-center text-sm text-muted underline-offset-4 hover:text-primary hover:underline";
+  "flex min-h-11 items-center text-sm text-muted underline-offset-4 hover:text-primary-ink hover:underline";
 
 function FooterList({ title, items }: { title: string; items: NavItem[] }) {
   return (
@@ -49,7 +49,7 @@ export function Footer() {
               href={lawyer.licenseLookupUrl}
               rel="noopener noreferrer"
               target="_blank"
-              className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-primary underline underline-offset-4 hover:text-primary-hover"
+              className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-primary-ink underline underline-offset-4 hover:text-primary-hover"
             >
               استعلام پروانه
               <ExternalLink aria-hidden="true" className="size-4" />
@@ -68,7 +68,7 @@ export function Footer() {
             </p>
             <a
               href={contactLinks.call}
-              className="flex min-h-11 items-center font-semibold text-ink hover:text-primary"
+              className="flex min-h-11 items-center font-semibold text-ink hover:text-primary-ink"
             >
               <Ltr>{toPersianDigits(lawyer.phone.display)}</Ltr>
             </a>

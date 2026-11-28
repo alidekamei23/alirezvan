@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { connection } from "next/server";
 import { practiceAreas } from "@/content/practice-areas";
 import { QUESTIONS_HREF } from "@/content/questions";
 import { TOOLS_INDEX_HREF, toolList } from "@/content/tools";
@@ -33,6 +34,8 @@ function latest(posts: readonly Post[]): string | undefined {
 // already listed. Home, the blog, the hubs and the topic pages list the latest posts, so
 // they change when a post does: their lastModified is that of their newest post.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  // Liara mounts the published questions database when the server starts.
+  await connection();
   const [posts, questions] = await Promise.all([getAllPosts(), cachedQuestionSitemap()]);
   const areaPosts = (slug: string) => posts.filter((post) => post.area === slug);
   const questionsUpdated = questions.reduce<number | undefined>(
@@ -43,10 +46,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     { url: absoluteUrl("/"), lastModified: latest(posts) },
     { url: absoluteUrl("/blog"), lastModified: latest(posts) },
-    {
-      url: absoluteUrl(QUESTIONS_HREF),
-      lastModified: questionsUpdated ? new Date(questionsUpdated).toISOString() : undefined,
-    },
+    ...(questionsUpdated === undefined
+      ? []
+      : [{ url: absoluteUrl(QUESTIONS_HREF), lastModified: new Date(questionsUpdated).toISOString() }]),
     ...STATIC_PATHS.map((path) => ({ url: absoluteUrl(path) })),
     ...practiceAreas.map((area) => ({
       url: absoluteUrl(area.href),

@@ -346,18 +346,19 @@ export function TadiehCalculator() {
                       ]
                     : []),
                 ]}
-              >
-                <CalculatorResultActions
-                  text={buildSummary(result)}
-                  result={{
-                    title: "برآورد خسارت تأخیر تأدیه",
-                    lines: [
-                      `خسارت تأخیر · ${rial(result.totalDamage)}`,
-                      `مجموع قابل پرداخت · ${rial(result.grandTotal)}`,
-                    ],
-                  }}
-                />
-              </ResultCard>
+                actions={
+                  <CalculatorResultActions
+                    text={buildSummary(result)}
+                    result={{
+                      title: "برآورد خسارت تأخیر تأدیه",
+                      lines: [
+                        `خسارت تأخیر · ${rial(result.totalDamage)}`,
+                        `مجموع قابل پرداخت · ${rial(result.grandTotal)}`,
+                      ],
+                    }}
+                  />
+                }
+              />
             </>
           )}
         </div>
@@ -389,7 +390,7 @@ export function TadiehCalculator() {
                   <strong key="principal">{formatNumberCell(result.totalPrincipal)}</strong>,
                   "—",
                   "—",
-                  <strong key="damage" className="text-primary">
+                  <strong key="damage" className="text-primary-ink">
                     {formatNumberCell(result.totalDamage)}
                   </strong>,
                   <strong key="total">{formatNumberCell(result.grandTotal)}</strong>,

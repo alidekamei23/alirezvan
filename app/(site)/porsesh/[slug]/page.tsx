@@ -79,8 +79,11 @@ export default async function QuestionPage({ params }: Props) {
       <Container className="grid gap-x-16 gap-y-12 py-8 md:py-12 lg:grid-cols-[minmax(0,42rem)_minmax(0,1fr)]">
         <QuestionArticle question={question} />
 
-        <aside className="flex min-w-0 flex-col gap-10 lg:pt-2">
-          <div className="rounded-md border border-primary-line bg-primary-soft p-5">
+        <aside
+          aria-label="مطالب مرتبط با این پرسش"
+          className="flex min-w-0 flex-col gap-5 self-start rounded-lg border border-line bg-surface-muted p-4 md:gap-6 md:p-5"
+        >
+          <div className="rounded-md border border-line bg-surface/75 p-4">
             <p className="font-bold text-ink">سؤال خودتان را بپرسید</p>
             <p className="mt-1 text-sm text-ink">بدون ثبت‌نام؛ پاسخ وکیل در همین بخش منتشر می‌شود.</p>
             <div className="mt-4">
@@ -98,7 +101,7 @@ export default async function QuestionPage({ params }: Props) {
               <QuestionIndex items={sameCategory} compact headingLevel="h3" />
               <Link
                 href={categoryHref}
-                className="mt-3 inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4 hover:text-primary-hover"
+                className="mt-3 inline-flex min-h-11 items-center font-semibold text-primary-ink underline underline-offset-4 hover:text-primary-hover"
               >
                 همه پرسش‌های {categoryTitle}
               </Link>
@@ -106,7 +109,7 @@ export default async function QuestionPage({ params }: Props) {
           )}
 
           {relatedArticles.length > 0 && (
-            <section aria-labelledby="related-articles">
+            <section aria-labelledby="related-articles" className="border-t border-line pt-5">
               <h2 id="related-articles" className="mb-3 text-xl font-bold text-ink">
                 {questionsCopy.relatedArticles}
               </h2>
@@ -115,7 +118,7 @@ export default async function QuestionPage({ params }: Props) {
                   <li key={article.href}>
                     <Link
                       href={article.href}
-                      className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4 hover:text-primary-hover"
+                      className="inline-flex min-h-11 items-center font-semibold text-primary-ink underline underline-offset-4 hover:text-primary-hover"
                     >
                       {article.title}
                     </Link>
@@ -130,7 +133,7 @@ export default async function QuestionPage({ params }: Props) {
           {area && (
             <Link
               href={area.href}
-              className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4 hover:text-primary-hover"
+              className="inline-flex min-h-11 items-center border-t border-line pt-4 text-sm font-semibold text-primary-ink hover:text-primary-hover hover:underline"
             >
               مسیر حقوقی و پرسش‌های پرتکرار {area.title}
             </Link>

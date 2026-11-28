@@ -17,7 +17,7 @@ export function ScrollCue({
     <a
       href={href}
       className={cn(
-        "mx-auto flex min-h-11 w-fit flex-col items-center justify-center rounded-sm px-4 py-1 text-sm text-muted transition-colors hover:text-primary",
+        "mx-auto flex min-h-11 w-fit flex-col items-center justify-center rounded-sm px-4 py-1 text-sm text-muted transition-colors hover:text-primary-ink",
         className,
       )}
     >

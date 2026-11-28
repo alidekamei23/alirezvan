@@ -177,7 +177,7 @@ export default async function BlogPostPage({ params }: Props) {
                           href={reference.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-primary underline underline-offset-4 hover:text-primary-hover"
+                          className="text-primary-ink underline underline-offset-4 hover:text-primary-hover"
                         >
                           {reference.title}
                         </a>
@@ -205,7 +205,7 @@ export default async function BlogPostPage({ params }: Props) {
               <ContactBox />
               <Link
                 href={area.href}
-                className="flex min-h-11 items-center text-sm font-semibold text-primary underline underline-offset-4 hover:text-primary-hover"
+                className="flex min-h-11 items-center text-sm font-semibold text-primary-ink underline underline-offset-4 hover:text-primary-hover"
               >
                 مسیر حقوقی و پرسش‌های {area.title}
               </Link>

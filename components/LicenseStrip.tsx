@@ -68,7 +68,7 @@ export function LicenseStrip() {
             href={lawyer.licenseLookupUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex min-h-11 items-center gap-1.5 border-t border-line py-3 text-sm font-semibold text-primary underline underline-offset-4 hover:text-primary-hover md:border-t-0 md:border-s md:ps-6"
+            className="flex min-h-11 items-center gap-1.5 border-t border-line py-3 text-sm font-semibold text-primary-ink underline underline-offset-4 hover:text-primary-hover md:border-t-0 md:border-s md:ps-6"
           >
             استعلام پروانه
             <ExternalLink aria-hidden="true" className="size-4" />

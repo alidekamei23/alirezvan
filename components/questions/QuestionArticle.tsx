@@ -4,7 +4,7 @@
 // a call to action. The admin's preview renders this same component, so it matches the
 // site exactly.
 // Usage: <QuestionArticle question={question} />
-import { CalendarDays, Scale, UserRound } from "lucide-react";
+import { CalendarDays, MessageCircleQuestion, MessageSquareText, Scale, UserRound } from "lucide-react";
 import { ArticleBody } from "@/components/ArticleBody";
 import { Badge } from "@/components/Badge";
 import { CallButton } from "@/components/CallButton";
@@ -47,25 +47,35 @@ export function QuestionArticle({ question }: { question: QuestionArticleData })
         </div>
       </header>
 
-      <section aria-label={questionsCopy.questionHeading} className="rounded-md border border-line bg-surface p-5 md:p-6">
-        <h2 className="sr-only">{questionsCopy.questionHeading}</h2>
+      <section aria-labelledby="question-body" className="rounded-md border border-line bg-surface p-5 md:p-6">
+        <h2 id="question-body" className="mb-3 flex items-center gap-2.5 text-base font-bold text-ink">
+          <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-sm bg-primary-soft text-primary-ink md:size-9">
+            <MessageCircleQuestion aria-hidden="true" className="size-4.5 md:size-5" strokeWidth={1.8} />
+          </span>
+          {questionsCopy.questionHeading}
+        </h2>
         <p className="whitespace-pre-line text-ink">{question.body}</p>
       </section>
 
       <section aria-labelledby="question-answer">
-        <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2 border-b-2 border-primary pb-3">
-          <h2 id="question-answer" className="text-2xl font-bold text-ink">
+        <div className="flex flex-col items-start gap-x-4 gap-y-2 border-b-2 border-primary pb-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+          <h2 id="question-answer" className="flex items-center gap-2.5 text-2xl font-bold text-ink">
+            <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-sm bg-primary text-on-primary md:size-9">
+              <MessageSquareText aria-hidden="true" className="size-4.5 md:size-5" strokeWidth={1.8} />
+            </span>
             {questionsCopy.answerHeading}
           </h2>
-          <p className="inline-flex items-center gap-1.5 text-sm text-muted">
-            <Scale aria-hidden="true" className="size-4 shrink-0 text-primary" />
-            {lawyer.name}، {lawyer.grade}
-            {answered && (
-              <>
-                {"، "}
-                <time dateTime={isoDate(question.answeredAt ?? question.publishedAt)}>{answered}</time>
-              </>
-            )}
+          <p className="inline-flex min-w-0 items-start gap-1.5 text-sm text-muted">
+            <Scale aria-hidden="true" className="mt-1 size-4 shrink-0 text-primary-ink" />
+            <span>
+              {lawyer.name}، {lawyer.grade}
+              {answered && (
+                <>
+                  {"، "}
+                  <time className="whitespace-nowrap" dateTime={isoDate(question.answeredAt ?? question.publishedAt)}>{answered}</time>
+                </>
+              )}
+            </span>
           </p>
         </div>
         <div className="mt-6">

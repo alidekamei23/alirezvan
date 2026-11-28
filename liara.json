@@ -6,7 +6,8 @@
     "location": "iran"
   },
   "next": {
-    "nodeVersion": "22"
+    "nodeVersion": "22",
+    "npmCiFallback": false
   },
   "disks": [
     {

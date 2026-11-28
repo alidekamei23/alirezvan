@@ -13,7 +13,7 @@ export default async function AdminLoginPage() {
   return (
     <Container width="form" className="py-12 md:py-20">
       <div className="rounded-md border border-line bg-surface p-6 md:p-8">
-        <p className="text-sm font-semibold text-primary">{lawyer.name}</p>
+        <p className="text-sm font-semibold text-primary-ink">{lawyer.name}</p>
         <h1 className="mt-1 text-2xl font-black text-ink">ورود به مدیریت وب‌سایت</h1>
         <LoginForm />
       </div>

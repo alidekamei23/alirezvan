@@ -23,7 +23,13 @@ export function CopyButton({ text, label = "کپی نتیجه" }: { text: string
   };
 
   return (
-    <Button variant="secondary" icon={copied ? <Check /> : <Copy />} onClick={copy}>
+    <Button
+      variant="ghost"
+      size="sm"
+      className="max-xs:px-2"
+      icon={copied ? <Check /> : <Copy />}
+      onClick={copy}
+    >
       {copied ? "کپی شد" : label}
     </Button>
   );

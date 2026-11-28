@@ -12,7 +12,7 @@ import { cn } from "@/lib/cn";
 import { toLatinDigits, toPersianDigits } from "@/lib/format";
 
 const buttonClasses =
-  "flex size-11 shrink-0 items-center justify-center text-primary transition-colors " +
+  "flex size-11 shrink-0 items-center justify-center text-primary-ink transition-colors " +
   "hover:bg-primary-soft active:bg-primary-soft-strong " +
   "disabled:cursor-not-allowed disabled:bg-transparent disabled:text-disabled-ink " +
   "focus-visible:relative focus-visible:z-sticky";
@@ -97,7 +97,7 @@ export function Stepper({
           className={cn(
             "w-full min-w-0 flex-1 border-x border-line bg-transparent text-center text-lg font-bold tabular-nums outline-none",
             "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus",
-            value > min ? "text-primary" : "text-muted",
+            value > min ? "text-primary-ink" : "text-muted",
           )}
         />
         <button

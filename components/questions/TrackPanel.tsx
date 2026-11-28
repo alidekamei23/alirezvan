@@ -152,7 +152,7 @@ function TrackedCard({ item, onForget }: { item: TrackedQuestion; onForget?: () 
           {status === "published" && item.slug && (
             <Link
               href={questionHref(item.slug)}
-              className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4 hover:text-primary-hover"
+              className="inline-flex min-h-11 items-center font-semibold text-primary-ink underline underline-offset-4 hover:text-primary-hover"
             >
               {trackCopy.view}
             </Link>
@@ -160,7 +160,7 @@ function TrackedCard({ item, onForget }: { item: TrackedQuestion; onForget?: () 
           {status === "closed" && (
             <Link
               href={requestNav.href}
-              className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4 hover:text-primary-hover"
+              className="inline-flex min-h-11 items-center font-semibold text-primary-ink underline underline-offset-4 hover:text-primary-hover"
             >
               {requestNav.label}
             </Link>

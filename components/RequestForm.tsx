@@ -332,7 +332,7 @@ function RequestDetails({ enabled, entryId, initial, focusOnMount, onResume }: {
           <ol aria-label="مراحل ثبت درخواست" className="flex flex-wrap items-center gap-2 text-sm font-semibold">
             {["اطلاعات درخواست", "تأیید شماره"].map((label, index) => (
               <li key={label} aria-current={(stage === "details" ? 0 : 1) === index ? "step" : undefined}
-                className="group flex items-center gap-1.5 rounded-sm px-2 py-1 text-muted aria-[current=step]:bg-primary-soft aria-[current=step]:text-primary">
+                className="group flex items-center gap-1.5 rounded-sm px-2 py-1 text-muted aria-[current=step]:bg-primary-soft aria-[current=step]:text-primary-ink">
                 <span className="grid size-5 place-items-center rounded-full bg-surface-muted text-xs group-aria-[current=step]:bg-primary group-aria-[current=step]:text-white">{index === 0 ? "۱" : "۲"}</span>
                 {label}
               </li>
@@ -395,7 +395,7 @@ function RequestDetails({ enabled, entryId, initial, focusOnMount, onResume }: {
           {notice && <Alert live tone="danger">{notice}</Alert>}
           <div className="flex flex-col items-stretch gap-x-4 gap-y-1 sm:flex-row sm:items-center">
             <Button type="submit" disabled={!enabled} loading={pending}>{pending ? "در حال ارسال کد" : "ارسال کد تأیید"}<ArrowLeft aria-hidden="true" className="size-4" /></Button>
-            <Link href="/privacy" target="_blank" rel="noopener" className="inline-flex min-h-11 items-center justify-center text-sm font-semibold text-primary underline underline-offset-4">
+            <Link href="/privacy" target="_blank" rel="noopener" className="inline-flex min-h-11 items-center justify-center text-sm font-semibold text-primary-ink underline underline-offset-4">
               حریم خصوصی
             </Link>
           </div>

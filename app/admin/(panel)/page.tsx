@@ -24,7 +24,7 @@ const areaTitle = (slug: string) =>
   practiceAreas.find((area) => area.slug === slug)?.title ?? slug;
 
 const linkClass =
-  "inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4 hover:text-primary-hover";
+  "inline-flex min-h-11 items-center font-semibold text-primary-ink underline underline-offset-4 hover:text-primary-hover";
 
 export default async function AdminArticlesPage({ searchParams }: PageProps<"/admin">) {
   await requireAdminPage();

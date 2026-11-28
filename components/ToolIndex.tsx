@@ -42,11 +42,11 @@ export function ToolIndex({ tools }: { tools: Tool[] }) {
             >
               <span
                 aria-hidden="true"
-                className="row-span-2 flex size-11 items-center justify-center rounded-md bg-primary-soft text-primary transition-colors group-hover:bg-surface md:row-span-1"
+                className="row-span-2 flex size-11 items-center justify-center rounded-md bg-primary-soft text-primary-ink transition-colors group-hover:bg-surface md:row-span-1"
               >
                 <Icon className="size-5" />
               </span>
-              <span className="text-lg font-bold text-ink group-hover:text-primary">
+              <span className="text-lg font-bold text-ink group-hover:text-primary-ink">
                 {tool.title}
               </span>
               <span className="col-start-2 text-sm text-muted md:col-start-3 md:text-base">
@@ -55,7 +55,7 @@ export function ToolIndex({ tools }: { tools: Tool[] }) {
               {/* Points left: "forward" in RTL. */}
               <ChevronLeft
                 aria-hidden="true"
-                className="col-start-3 row-span-2 row-start-1 size-5 text-primary md:col-start-4 md:row-span-1"
+                className="col-start-3 row-span-2 row-start-1 size-5 text-primary-ink md:col-start-4 md:row-span-1"
               />
             </Link>
           </li>

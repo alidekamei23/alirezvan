@@ -1,6 +1,7 @@
 // Security headers from next.config.js: present on every path, and loose enough not to
 // break what the site uses (inline Next.js scripts, clipboard, Web Share).
 import { createRequire } from "node:module";
+import { unstable_getResponseFromNextConfig } from "next/experimental/testing/server";
 import { describe, expect, it } from "vitest";
 
 const require = createRequire(import.meta.url);
@@ -14,6 +15,30 @@ async function headers() {
   const all = rules.find((rule) => rule.source === "/:path*");
   return Object.fromEntries((all?.headers ?? []).map((header) => [header.key, header.value]));
 }
+
+describe("public domain routing", () => {
+  const path = "/blog/new-cheque-rules?ref=link";
+  const request = (host: string) => unstable_getResponseFromNextConfig({
+    url: `https://${host}${path}`,
+    headers: { host },
+    nextConfig: config,
+  });
+
+  it.each(["www.rezvanlegal.com", "alirezvanlegal.liara.run"])("redirects %s with its path and query", async (host) => {
+    const response = await request(host);
+    expect(response.status).toBe(308);
+    expect(response.headers.get("location")).toBe(`https://rezvanlegal.com${path}`);
+  });
+
+  it("allows the canonical host and keeps a preview out of search", async () => {
+    const live = await request("rezvanlegal.com");
+    expect(live.status).toBe(200);
+    expect(live.headers.get("x-robots-tag")).toBeNull();
+    const preview = await request("preview.example.com");
+    expect(preview.status).toBe(200);
+    expect(preview.headers.get("x-robots-tag")).toContain("noindex");
+  });
+});
 
 describe("security headers", () => {
   it("applies to every path and hides the framework name", async () => {

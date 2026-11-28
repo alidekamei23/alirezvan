@@ -2,6 +2,9 @@
 // only next.config.ts, built without any of the settings below.
 const createMDX = require("@next/mdx");
 
+const canonicalHost = { type: "host", value: "rezvanlegal\\.com" };
+const alternateHost = { type: "host", value: "(?:www\\.rezvanlegal\\.com|alirezvanlegal\\.liara\\.run)" };
+
 // Sent with every response. No script or style rules (Content-Security-Policy script-src):
 // Next.js puts inline scripts in each page, and a wrong rule would break the site; the
 // policy below only closes framing, <base> and plugins, which the site never uses.
@@ -22,7 +25,15 @@ const nextConfig = {
   // Consultation Server Functions carry private form fields and verification digits.
   logging: { serverFunctions: false },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // A preview can run the very same build as production.
+      {
+        source: "/:path*",
+        missing: [canonicalHost, alternateHost],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+    ];
   },
   // Liara runs the standalone server (its build sets this anyway).
   output: "standalone",
@@ -40,6 +51,12 @@ const nextConfig = {
   // cache with a 308 status but no Location.
   async redirects() {
     return [
+      {
+        source: "/:path*",
+        has: [alternateHost],
+        destination: "https://rezvanlegal.com/:path*",
+        permanent: true,
+      },
       { source: "/blog/page/1", destination: "/blog", permanent: true },
       {
         source: "/blog/topic/:area/page/1",

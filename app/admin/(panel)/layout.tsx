@@ -22,13 +22,13 @@ export default function AdminPanelLayout({ children }: LayoutProps<"/admin">) {
           <nav aria-label="بخش‌های مدیریت" className="flex flex-1 flex-wrap items-center gap-x-2">
             <Link
               href="/admin"
-              className="flex min-h-11 items-center rounded-sm px-3 font-semibold text-primary hover:bg-primary-soft"
+              className="flex min-h-11 items-center rounded-sm px-3 font-semibold text-primary-ink hover:bg-primary-soft"
             >
               مقاله‌ها
             </Link>
             <Link
               href="/admin/questions"
-              className="flex min-h-11 items-center gap-2 rounded-sm px-3 font-semibold text-primary hover:bg-primary-soft"
+              className="flex min-h-11 items-center gap-2 rounded-sm px-3 font-semibold text-primary-ink hover:bg-primary-soft"
             >
               پرسش و پاسخ
               <Suspense fallback={null}>

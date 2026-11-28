@@ -42,7 +42,7 @@ export const metadata: Metadata = {
 // app/layout.tsx:44-50
 export const viewport: Viewport = {
   viewportFit: "cover",
-  themeColor: "#5752b4", // iris-700
+  themeColor: "#6276a3", // indigo-600
 };
 ```
 

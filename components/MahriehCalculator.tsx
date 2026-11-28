@@ -398,6 +398,16 @@ export function MahriehCalculator() {
               title="نتیجه محاسبه"
               rows={resultRows}
               total={{ label: "جمع کل", value: rial(result.total) }}
+              body={result.coinEquivalent && (
+                <div className="flex flex-col items-start gap-2">
+                  <p className="text-sm text-ink tabular-nums">
+                    معادل جمع کل: {coinsLabel(result.coinEquivalent.coins)}
+                  </p>
+                  <Badge tone={result.coinEquivalent.overCap ? "warning" : "success"}>
+                    {capStatus(result.coinEquivalent.overCap)}
+                  </Badge>
+                </div>
+              )}
               notes={[
                 `جمع کل به حروف: ${amountInWords(result.total)}`,
                 ...(result.cash
@@ -406,18 +416,7 @@ export function MahriehCalculator() {
                     ]
                   : []),
               ]}
-            >
-              <div className="flex flex-col gap-4">
-                {result.coinEquivalent && (
-                  <div className="flex flex-col items-start gap-2">
-                    <p className="text-sm text-ink tabular-nums">
-                      معادل جمع کل: {coinsLabel(result.coinEquivalent.coins)}
-                    </p>
-                    <Badge tone={result.coinEquivalent.overCap ? "warning" : "success"}>
-                      {capStatus(result.coinEquivalent.overCap)}
-                    </Badge>
-                  </div>
-                )}
+              actions={
                 <CalculatorResultActions
                   result={{
                     title: "برآورد مهریه به نرخ روز",
@@ -431,8 +430,8 @@ export function MahriehCalculator() {
                     paymentYear,
                   })}
                 />
-              </div>
-            </ResultCard>
+              }
+            />
           </>
         )}
       </div>

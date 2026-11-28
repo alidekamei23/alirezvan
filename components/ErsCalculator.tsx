@@ -731,7 +731,7 @@ function ErsResultView({
               ))}
               <div className="flex flex-wrap items-baseline justify-between gap-x-4 py-3">
                 <dt className="font-bold text-ink">قابل تقسیم بین وراث</dt>
-                <dd className="text-xl font-bold tabular-nums text-primary">
+                <dd className="text-xl font-bold tabular-nums text-primary-ink">
                   {formatToman(money.net)}
                 </dd>
               </div>
@@ -751,21 +751,22 @@ function ErsResultView({
         </div>
       }
       notes={result.notes.map((note) => toPersianDigits(note))}
-    >
-      <CalculatorResultActions
-        text={buildSummary(result, form, useLcd)}
-        result={{
-          title: "برآورد سهم‌الارث",
-          lines: [
-            ...shares.map((share) => {
-              const label = share.count > 1 ? `${share.label}، هر نفر از ${toPersianDigits(share.count)} نفر` : share.label;
-              const amount = money ? `، ${formatToman(money.perShare(share).each)}` : "";
-              return `${label} · ${percentText(share.each)}${amount}${share.reserved ? " (کنار گذاشته شده)" : ""}`;
-            }),
-            ...(hasHakem ? [`${HAKEM_LABEL} · ${percentText(result.hakem)}`] : []),
-          ],
-        }}
-      />
-    </ResultCard>
+      actions={
+        <CalculatorResultActions
+          text={buildSummary(result, form, useLcd)}
+          result={{
+            title: "برآورد سهم‌الارث",
+            lines: [
+              ...shares.map((share) => {
+                const label = share.count > 1 ? `${share.label}، هر نفر از ${toPersianDigits(share.count)} نفر` : share.label;
+                const amount = money ? `، ${formatToman(money.perShare(share).each)}` : "";
+                return `${label} · ${percentText(share.each)}${amount}${share.reserved ? " (کنار گذاشته شده)" : ""}`;
+              }),
+              ...(hasHakem ? [`${HAKEM_LABEL} · ${percentText(result.hakem)}`] : []),
+            ],
+          }}
+        />
+      }
+    />
   );
 }

@@ -45,7 +45,7 @@ export function LawyerCard({ showPhoto = true }: { showPhoto?: boolean }) {
               href={lawyer.licenseLookupUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-primary underline underline-offset-4 hover:text-primary-hover"
+              className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-primary-ink underline underline-offset-4 hover:text-primary-hover"
             >
               استعلام پروانه در سامانه مرجع صدور
               <ExternalLink aria-hidden="true" className="size-4" />

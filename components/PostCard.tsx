@@ -50,7 +50,7 @@ export function PostCard({
         )}
       />
       <div className="flex min-w-0 flex-1 flex-col items-start gap-1.5 sm:gap-2">
-        <p className="text-sm font-semibold text-primary">{area.title}</p>
+        <p className="text-sm font-semibold text-primary-ink">{area.title}</p>
         <Heading
           className={cn(
             "font-bold text-ink",
@@ -60,7 +60,7 @@ export function PostCard({
           {/* The link's ::after covers the whole card, so the card is one tap target. */}
           <Link
             href={postHref(post)}
-            className="outline-none after:absolute after:inset-0 after:rounded-md group-hover:text-primary focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-focus"
+            className="outline-none after:absolute after:inset-0 after:rounded-md group-hover:text-primary-ink focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-focus"
           >
             {post.title}
           </Link>

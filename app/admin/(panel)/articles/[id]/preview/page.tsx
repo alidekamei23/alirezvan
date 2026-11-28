@@ -54,7 +54,7 @@ export default async function PreviewArticlePage({
         <div className="border-y border-line bg-surface py-8 md:py-10">
           <Container>
             <div className="max-w-reading">
-              {area && <p className="text-sm font-semibold text-primary">{area.title}</p>}
+              {area && <p className="text-sm font-semibold text-primary-ink">{area.title}</p>}
               <h1 className="mt-1 text-3xl font-black text-ink">{article.title}</h1>
               {article.excerpt && <p className="mt-4 text-lg text-ink">{article.excerpt}</p>}
               <p className="mt-5 text-sm text-muted">
@@ -105,7 +105,7 @@ export default async function PreviewArticlePage({
                           href={reference.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-primary underline underline-offset-4 hover:text-primary-hover"
+                          className="text-primary-ink underline underline-offset-4 hover:text-primary-hover"
                         >
                           {reference.title}
                         </a>

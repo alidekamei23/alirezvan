@@ -70,7 +70,7 @@ export default async function AdminQuestionsPage({ searchParams }: PageProps<"/a
                   aria-current={active ? "page" : undefined}
                   className={cn(
                     "-mb-px flex min-h-12 items-center gap-2 border-b-2 px-4 font-semibold transition-colors",
-                    active ? "border-primary text-primary" : "border-transparent text-muted hover:text-ink",
+                    active ? "border-primary text-primary-ink" : "border-transparent text-muted hover:text-ink",
                   )}
                 >
                   {TAB_LABELS[status]}
@@ -142,7 +142,7 @@ export default async function AdminQuestionsPage({ searchParams }: PageProps<"/a
               <Link
                 key="title"
                 href={`/admin/questions/${item.id}`}
-                className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4 hover:text-primary-hover"
+                className="inline-flex min-h-11 items-center font-semibold text-primary-ink underline underline-offset-4 hover:text-primary-hover"
               >
                 {item.title}
                 {item.isFeatured && <span className="ms-2 text-sm font-normal text-muted">(برگزیده)</span>}

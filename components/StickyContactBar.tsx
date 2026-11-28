@@ -38,7 +38,7 @@ export function StickyContactBar() {
                 {...(external && { target: "_blank", rel: "noopener noreferrer" })}
                 className={cn(
                   "flex min-h-(--contact-bar-height) items-center justify-center gap-2 text-sm font-semibold transition-colors -outline-offset-2 hover:bg-primary-soft active:bg-primary-soft-strong",
-                  channel === "call" ? "text-primary" : "text-ink",
+                  channel === "call" ? "text-primary-ink" : "text-ink",
                 )}
               >
                 <Icon aria-hidden="true" className="size-5" />

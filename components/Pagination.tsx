@@ -50,7 +50,7 @@ function Arrow({
       aria-label={label}
       className={cn(
         classes,
-        "border-line-strong bg-surface text-ink hover:border-primary hover:text-primary active:bg-primary-soft",
+        "border-line-strong bg-surface text-ink hover:border-primary hover:text-primary-ink active:bg-primary-soft",
       )}
     >
       {content}
@@ -103,7 +103,7 @@ export function Pagination({
                   aria-label={`صفحه ${toPersianDigits(item)}`}
                   className={cn(
                     cell,
-                    "text-ink hover:bg-primary-soft hover:text-primary active:bg-primary-soft-strong",
+                    "text-ink hover:bg-primary-soft hover:text-primary-ink active:bg-primary-soft-strong",
                   )}
                 >
                   {toPersianDigits(item)}

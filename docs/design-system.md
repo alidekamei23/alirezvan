@@ -4,11 +4,11 @@ The visual and interaction rules for the Ali Rezvan site. `CLAUDE.md` wins where
 two disagree. The live reference is `/design-system` (development only; it returns 404
 in a production build).
 
-Direction: a quiet law office. Text-led, generous whitespace, one violet-blue (iris, `#5752B4`) used
+Direction: a quiet law office. Text-led, generous whitespace, one blue-indigo (`#6276A3`) used
 sparingly (about a tenth of any screen), flat surfaces, no gradients, no decorative
-motion, no legal stock imagery. One exception to the iris share: the Home hero on
-phones is a dark iris band (`HomeHero`, owner's decision, 25 Oct 2026). The brand moved
-from emerald to iris on 2 Nov 2026 (owner's decision, branch `feature/iris-palette`).
+motion, no legal stock imagery. One exception to the brand share: the Home hero on
+phones is a dark indigo band (`HomeHero`, owner's decision, 25 Oct 2026). The current
+blue-indigo palette was selected by the owner on 25 Nov 2026.
 
 ## 1. Tokens
 
@@ -20,31 +20,37 @@ class like `bg-blue-500` or `rounded-2xl` does not exist in this project.
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `page` | `#F9F9FC` | Page background |
+| `page` | `#F9FAFC` | Page background |
 | `surface` | `#FFFFFF` | Cards, header, footer, inputs |
-| `surface-muted` | `#F0F0F7` | Alternate section band, table head |
-| `ink` | `#1F202D` | Body text and headings |
-| `muted` | `#606272` | Secondary text, hints |
-| `line` | `#E0E0E9` | Dividers and card borders |
-| `line-strong` | `#848594` | Borders of form controls (3:1) |
-| `primary` / `-hover` / `-active` | iris 700 / 800 / 900 | Buttons, links, key figures |
-| `primary-soft` / `-soft-strong` / `primary-line` | iris 50 / 100 / 200 | Hover fills, selected state, soft borders |
+| `surface-muted` | `#F0F3F8` | Alternate section band, table head |
+| `ink` | `#1D222A` | Body text and headings |
+| `muted` | `#5E636F` | Secondary text, hints |
+| `line` | `#DEE1E8` | Dividers and card borders |
+| `line-strong` | `#7E838E` | Borders of form controls (3:1) |
+| `primary` / `-hover` / `-active` | indigo 600 / 800 / 900 | Filled controls, borders, interaction states |
+| `primary-ink` | indigo 700 (`#4C5F8B`) | Links and key figures through `text-primary-ink`; prose links |
+| `primary-soft` / `-soft-strong` / `primary-line` | indigo 50 / 100 / 200 | Hover fills, selected state, soft borders |
 | `on-primary` | white | Text on primary and danger |
-| `focus` | iris 700 | Focus ring |
-| `inverse-surface` | iris 900 | The one dark surface: Home hero band on phones |
-| `on-inverse` / `on-inverse-muted` | white / iris 200 | Text on the inverse surface |
+| `focus` | indigo 600 | Focus ring |
+| `inverse-surface` | indigo 900 | The one dark surface: Home hero band on phones |
+| `on-inverse` / `on-inverse-muted` | white / indigo 200 | Text on the inverse surface |
 | `focus-inverse` | white | Focus ring on the inverse surface (`focus-inverse` utility) |
 | `success-*`, `warning-*`, `danger-*`, `info-*` | see file | `-surface`, `-line`, `-ink` triples for notices. Success stays emerald; info is teal so it is not mistaken for the brand |
 | `danger` / `-hover` / `-active` | `#B42318` … | Danger button, error border |
 | `estimate-*` | `#FFF7E0` surface | Calculator estimate notice |
 | `disabled-surface` / `disabled-ink` | | Disabled controls |
 
-Iris runs 50–950, built in OKLCH at one hue (about 282°) so every tint stays violet-blue.
-Anchors: 700 `#5752B4`, 800 `#454192`, 900 `#33306F`, 50 `#F4F5FE`, 100 `#E8E9FE`,
-200 `#CED2FF`. The neutrals carry a trace of the same hue. Emerald (50–950) remains only
+Indigo runs 50–950, built in OKLCH at one hue (about 266°) so every tint stays blue-indigo.
+Anchors: 600 `#6276A3`, 700 `#4C5F8B`, 800 `#37476B`, 900 `#24304A`, 50 `#F4F6FB`,
+100 `#E9EEF6`, 200 `#CED8EC`. The neutrals carry a trace of the same hue. Emerald (50–950) remains only
 for the success notice.
 
-Use the semantic names in components. The raw iris and emerald steps are for the token file and
+White on the exact primary is 4.53:1. Primary-coloured text on tinted surfaces needs
+the darker `primary-ink`: use `text-primary-ink`, including
+`hover:`, `group-hover:` and other variants. `bg-primary`, borders and focus keep the
+exact brand colour. White labels on primary must stay fully opaque.
+
+Use the semantic names in components. The raw indigo and emerald steps are for the token file and
 the showcase only. Keeping names semantic is what will let dark mode be added later by
 redefining tokens; dark mode is not built.
 
@@ -79,7 +85,7 @@ At most three heading sizes on a page. Weights: 400 body, 600 labels and buttons
 - z-index: `z-sticky` (header) < `z-bar` (contact bar) < `z-overlay` < `z-toast`.
 - Motion: colour and border transitions only, 150ms (`--duration-base` 200ms for the FAQ
   and `NavDisclosure` chevrons), ease-out. All motion is switched off under `prefers-reduced-motion`.
-- Focus: 2px iris outline with a 2px gap, set once globally. Never remove it.
+- Focus: 2px indigo outline with a 2px gap, set once globally. Never remove it.
 
 ## 2. Components
 
@@ -141,7 +147,7 @@ Don't
   The one exception is the faint dot grid behind the Home hero (`.hero-dots` in
   `app/globals.css`); don't reuse it elsewhere.
 - Don't use scales, gavels, courtrooms or gold-and-black styling. No gold on the
-  iris band either.
+  indigo band either.
 - Don't use the inverse surface outside the Home hero.
 - Don't use badges, banners or copy for superlatives, rankings, discounts, success
   rates, outcome promises or client details (`CLAUDE.md` §2.1).

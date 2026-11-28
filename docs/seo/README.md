@@ -93,7 +93,7 @@
 | next/font محلی | ✅ | `app/layout.tsx:8-30` | Vazirmatn، `display: swap` |
 | favicon و icons | ✅ | `app/favicon.ico`، `app/icon.png` (512)، `app/apple-icon.png` (180) | |
 | web manifest | ❌ | — | |
-| theme-color | ✅ | `app/layout.tsx:49` | `#5752b4` |
+| theme-color | ✅ | `app/layout.tsx:49` | `#6276a3` |
 | verification گوگل / Bing | ❌ | — | |
 | آنالیتیکس | ❌ | — | Umami در CLAUDE.md §3 آمده ولی در کد نیست |
 | security headers | ✅ | `next.config.js:9-17` | CSP محدود، HSTS، XFO و … |
